@@ -29,6 +29,9 @@
                             <label for="inputQuantity">Quantité</label>
                             <input type="text" name="quantity" value="{{$book->quantity}}" class="form-control" id="inputQuantity">
                         </div>
+                        <div class="form-group col-6">
+                            <label for="inputAuthor">Auteur</label>
+                        </div>
                     </div>
 
                     <button type="submit" class="btn btn-primary mt-3">Modifier</button>

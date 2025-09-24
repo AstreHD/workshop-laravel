@@ -11,7 +11,7 @@
                 <th scope="col">Titre</th>
                 <th scope="col">Pages</th>
                 <th scope="col">Quantité</th>
-                <th scope="col">&nbsp;</th>
+                <th scope="col">Auteur</th>
             </tr>
         </thead>
         <tbody>
@@ -20,6 +20,7 @@
                 <td>{{ $book->title }}</td>
                 <td>{{ $book->pages }}</td>
                 <td>{{ $book->quantity }}</td>
+                <td>{{ $book->author_id ? $book->author->name : 'Inconnu' }}</td>
                 <td>
                     <a class="btn btn-info" href="{{route('books.show', $book->id)}}">Afficher</a>
                     <a class="btn btn-primary" href="{{route('books.edit', $book->id)}}">Modifier</a>

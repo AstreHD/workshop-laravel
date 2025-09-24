@@ -80,4 +80,13 @@ class BookController extends Controller
 
         return redirect()->route('books.index')->with('message', 'Book successfully deleted!');
     }
+
+    /**
+     * Display a listing of books with quantity <= 0.
+     */
+    public function order()
+    {
+        $books = Book::where('quantity', '<=', 0)->paginate(5);
+        return view('books.order', ['books' => $books]);
+    }
 }

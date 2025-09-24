@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\BookCreateRequest;
+use App\Models\Book;
 use Illuminate\Http\Request;
 
 class BookController extends Controller
@@ -11,7 +13,8 @@ class BookController extends Controller
      */
     public function index()
     {
-        //
+        $books = Book::paginate(5);
+        return view('books.index', ['books' => $books]);
     }
 
     /**
@@ -19,15 +22,21 @@ class BookController extends Controller
      */
     public function create()
     {
-        //
+        return view('books.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(BookCreateRequest $request)
     {
-        //
+        # Validated with the BookCreateRequest
+        $validated = $request->validated();
+
+        $book = new Book($validated);
+        $book->save();
+
+        return redirect()->route('books.index')->with('message', 'Book successfully added!');
     }
 
     /**
@@ -35,7 +44,8 @@ class BookController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $book = Book::findOrFail($id);
+        return view('books.show', ['book' => $book]);
     }
 
     /**
@@ -43,15 +53,21 @@ class BookController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $book = Book::findOrFail($id);
+        return view('books.edit', ['book' => $book]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(BookCreateRequest $request, string $id)
     {
-        //
+        $book = Book::findOrFail($id);
+        $validated = $request->validated();
+
+        $book->update($validated);
+
+        return redirect()->route('books.index')->with('message', 'Book successfully updated!');
     }
 
     /**
@@ -59,6 +75,9 @@ class BookController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $book = Book::findOrFail($id);
+        $book->delete();
+
+        return redirect()->route('books.index')->with('message', 'Book successfully deleted!');
     }
 }
